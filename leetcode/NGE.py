@@ -41,7 +41,7 @@ def next_greater_element(arr):
 
     for i in range(n - 1, -1, -1):
 
-        # Remove elements that are not greater than arr[i]
+        # Remove elements that are smaller than arr[i]
         while stack and arr[stack[-1]] <= arr[i]:
             stack.pop()
 
@@ -51,43 +51,5 @@ def next_greater_element(arr):
 
         # Current element can be the NGE for elements on its left
         stack.append(i)
-
-    return result
-
-def next_greater_element(arr):
-    '''
-    Find the next greater element for each element in the array.
-    
-    Args:
-    arr (List[int]): The input array.
-
-    Returns:
-    List[int]: A list where each element is replaced by the next greater element to its right, or -1 if no such element exists.
-
-    Approach:
-    Use a stack to keep track of elements for which we haven't found the next greater element yet.
-    Iterate through the array from right to left, and for each element, pop elements from the stack
-    if they are less than or equal to the current element. The top of the stack, if it exists, will be the next greater element.
-    Finally, any elements left in the stack do not have a next greater element, so their values remain -1 in the result list.
-
-    Time Complexity: O(n), where n is the number of elements in the array, because each element is pushed and popped from the stack at most once.
-    Space Complexity: O(n), for the stack and the result list.
-
-    Example:
-    Input: [4, 5, 2, 25]
-    Output: [5, 25, 25, -1]
-    '''
-    result = [-1] * len(arr)
-    stack = []
-
-    for i in range(len(arr) - 1, -1, -1):
-
-        while stack and stack[-1] <= arr[i]:
-            stack.pop()
-
-        if stack:
-            result[i] = stack[-1]
-
-        stack.append(arr[i])
 
     return result
