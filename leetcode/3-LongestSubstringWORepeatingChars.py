@@ -55,7 +55,8 @@ class Solution(object):
                 res += c
                 maxLen = max(maxLen, len(res))
             else:
-                # When a duplicate character is found, split the current result string on the duplicate character and keep the part after it, 
+                # When a duplicate character is found, split the current result string on the 
+                # duplicate character and keep the part after it, 
                 # then append the current character.
                 res = res.split(c)[1] + c
         # print (res)

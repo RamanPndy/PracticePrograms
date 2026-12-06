@@ -1,5 +1,11 @@
 class Node(object):
     def __init__(self, key, val):
+        """Create a cache entry that can be linked into the recency list.
+
+        Intuition: the cache needs to update a key's recency without searching
+        the list. Logic: store the key/value and initialize neighbor pointers;
+        the dictionary will point directly to this node.
+        """
         self.key =key
         self.val = val
         self.prev = self.next = None
@@ -26,24 +32,32 @@ class LRUCache(object):
     """
 
     def __init__(self, capacity):
-        """
-        :type capacity: int
-        """
+        """Create an empty cache and its doubly linked recency list."""
+        # Maximum allowed live entries; put() compares the cache size against
+        # this value and evicts one entry when adding a new one exceeds it.
         self.cap = capacity
+
+        # key -> Node index. get()/put() use it to find a node in O(1), and
+        # eviction uses the node's key to remove the corresponding entry.
         self.cache = {}
 
-        # Initialize the dummy left and right nodes of the doubly linked list.
+        # Sentinel endpoints make insert/remove uniform, including when the
+        # list is empty or contains only one real node. Real nodes between
+        # them are ordered least-recent (left) to most-recent (right).
         self.left , self.right = Node(0, 0), Node(0, 0)
-        # Connect the dummy nodes to each other.
+        # Start with no real entries: left <-> right.
         self.left.next , self.right.prev = self.right, self.left
         
 
     def insert(self, node):
         """
-        Insert a node at the right end of the doubly linked list.
+        Append a node at the most-recent (right) end of the list.
 
-        :param node: Node to be inserted
-        :return: None
+        Intuition: every newly inserted or recently accessed entry belongs at
+        the newest end. 
+        Logic: capture the old tail, place the node between it
+        and the right sentinel, then update all four neighbor links. Callers
+        ensure the node is not already linked.
         """
         prev, nxt = self.right.prev, self.right
         prev.next = nxt.prev = node
@@ -51,19 +65,26 @@ class LRUCache(object):
     
     def remove(self, node):
         """
-        Remove a node from the doubly linked list.
+        Unlink a known node from the doubly linked list.
 
-        :param node: Node to be removed
-        :return: None
+        Intuition: the dictionary already gives the node, so there is no need
+        to scan for it. 
+        Logic: connect its previous and next neighbors directly
+        to bypass it. Used by get() and put() before moving/replacing a node,
+        and by put() during eviction.
         """
         prev, nxt = node.prev, node.next
         prev.next, nxt.prev = nxt, prev
 
     def get(self, key):
         """
-        :type key: int
-        :rtype: int
-        Retrieve the value of a key if it exists in the cache and move the corresponding node to the right end.
+        Return a cached value and mark its node most-recent, or return -1.
+
+        Intuition: a successful read is recent use and should protect the key
+        from LRU eviction. 
+        Logic: find the node in the dictionary; on a hit,
+        unlink and append it at the right end, then return its value. A miss
+        leaves cache state unchanged.
         """
         if key in self.cache:
             self.remove(self.cache[key])
@@ -73,10 +94,12 @@ class LRUCache(object):
 
     def put(self, key, value):
         """
-        :type key: int
-        :type value: int
-        :rtype: None
-        Add a new key-value pair to the cache, remove the least recently used node if the cache exceeds its capacity, and move the new node to the right end.
+        Insert or update a key and evict the least-recent entry if over capacity.
+
+        Intuition: a write is also recent use. 
+        Logic: unlink the old node if this key exists, create and index the replacement node, 
+        then append it as most-recent. If size now exceeds capacity, remove the node directly
+        after the left sentinel (least-recent) and delete its dictionary entry.
         """
         if key in self.cache:
             self.remove(self.cache[key])
