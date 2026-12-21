@@ -13,12 +13,16 @@ class Solution(object):
         We keep track of both the maximum and minimum products because a negative number can also 
         result in a maximum product if multiplied by another negative number.
         Question:
-
         Find the contiguous subarray within an array (containing at least one number) which has the largest product.
 
         Approach:
         - Use dynamic programming to keep track of the maximum and minimum products ending at each index.
         - Update the result with the maximum product found so far.
+        Why Dynamic Programming?
+        Dynamic programming is used here because the maximum product subarray ending at a particular index
+        depends on the maximum and minimum products of the previous index.
+        By storing these values, we can efficiently compute the maximum product for each index in a single pass 
+        through the array, leading to an optimal solution.
         Steps:
         1. create 2 arrays maxProd and minProd of the same length as nums and fill 0 in it
         2. put num[0] in both maxProd and minProd at first index and assign same to result
@@ -38,11 +42,24 @@ class Solution(object):
         minProd = [0 for i in range(len(nums))]
         maxProd[0] = minProd[0] = result = nums[0]
         for i in range(1, len(nums)):
-            if nums[i] >= 0:
-                maxProd[i] = max(nums[i], maxProd[i-1] * nums[i])
-                minProd[i] = min(nums[i], minProd[i-1] * nums[i])
+            current_num = nums[i]
+            if current_num >= 0:
+                # If the current number is positive, the maximum product ending at this index is 
+                # either the current number itself or the product of the current number and the 
+                # maximum product ending at the previous index.
+                maxProd[i] = max(current_num, maxProd[i-1] * current_num) 
+                # If the current number is positive, the minimum product ending at this index is 
+                # either the current number itself or the product of the current number and the 
+                # minimum product ending at the previous index.
+                minProd[i] = min(current_num, minProd[i-1] * current_num)
             else:
-                maxProd[i] = max(nums[i], minProd[i-1] * nums[i])
-                minProd[i] = min(nums[i], maxProd[i-1] * nums[i])
+                # If the current number is negative, the maximum product ending at this index is 
+                # either the current number itself or the product of the current number and the 
+                # minimum product ending at the previous index.
+                maxProd[i] = max(current_num, minProd[i-1] * current_num)
+                # If the current number is negative, the minimum product ending at this index is 
+                # either the current number itself or the product of the current number and the 
+                # maximum product ending at the previous index.
+                minProd[i] = min(current_num, maxProd[i-1] * current_num)
             result = max(result, maxProd[i])
         return result
