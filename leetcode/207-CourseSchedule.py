@@ -60,3 +60,54 @@ class Solution(object):
             if not dfs(crs):
                 return False
         return True
+
+    def canFinishBFS(self, numCourses, prerequisites):
+        """
+        Approach:
+        - Use Kahn's algorithm for topological sorting to determine if all courses can be completed.
+        - Maintain an in-degree array to count the number of prerequisites for each course.
+        - Use a queue to process courses with zero in-degree (no prerequisites).
+        - For each course processed, reduce the in-degree of its dependent courses.
+        - If all courses can be processed (i.e., the count of processed courses equals numCourses), return True; 
+            otherwise, return False.
+        Why Kahn's Algorithm?
+        Kahn's algorithm is used here because it provides an efficient way to perform topological sorting
+        on a directed graph. By tracking in-degrees and processing nodes with zero in-degree,
+        we can determine if a valid ordering of courses exists without cycles.
+        What is in-degree?
+        In-degree of a node (course) is the number of edges (prerequisites) directed into that node. 
+        In this context, it represents the number of prerequisites for a course.
+        Time Complexity: O(Number of nodes + pre-requisites) ie. O(N+P)
+        Space Complexity: O(Number of nodes + pre-requisites) ie. O(N+P) due to the in-degree array and the queue.
+        Steps:
+        1. Build an in-degree array and a mapping of each course to its dependent courses.
+        2. Initialize a queue with courses that have zero in-degree (no prerequisites).
+        3. Process each course in the queue:
+            a. Decrease the in-degree of its dependent courses.
+            b. If any dependent course's in-degree becomes zero, add it to the queue.
+        4. Keep a count of the number of courses processed.
+        5. If the count of processed courses equals numCourses, return True; otherwise, return False.
+        Example:
+        Input: numCourses = 2, prerequisites = [[1,0]]
+        Output: true
+        Explanation: There are a total of 2 courses to take. 
+        To take course 1 you should have finished course 0. So it is possible.
+        """
+        preMap = defaultdict(list)
+        inDegree = [0] * numCourses
+        for crs, pre in prerequisites:
+            preMap[pre].append(crs)
+            inDegree[crs] += 1
+        
+        queue = [i for i in range(numCourses) if inDegree[i] == 0]
+        count = 0
+        
+        while queue:
+            crs = queue.pop(0)
+            count += 1
+            for next_crs in preMap[crs]:
+                inDegree[next_crs] -= 1
+                if inDegree[next_crs] == 0: #if inDegree of next course is 0 then add it to queue
+                    queue.append(next_crs)
+        
+        return count == numCourses

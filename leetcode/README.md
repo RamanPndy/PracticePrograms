@@ -167,3 +167,59 @@ problem or official LeetCode difficulty.
 
 ## Prefix Map
 - [523. Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) — Medium · [implementation](./523-ConinuousSubarraySum.py)
+
+## Additional Implementations
+
+| Problem | Difficulty | Implementation |
+| --- | --- | --- |
+| [25. Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Hard | [25-ReverseNodesinKGroups.py](./25-ReverseNodesinKGroups.py) |
+| [38. Count and Say](https://leetcode.com/problems/count-and-say/) | Medium | [38-CountAndSay.py](./38-CountAndSay.py) |
+| [43. Multiply Strings](https://leetcode.com/problems/multiply-strings/) | Medium | [43-MultiplyStrings.py](./43-MultiplyStrings.py) |
+| [49. Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | [49-GroupAnagrams.py](./49-GroupAnagrams.py) |
+| [61. Rotate List](https://leetcode.com/problems/rotate-list/) | Medium | [61-RotateList.py](./61-RotateList.py) |
+| [73. Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Medium | [73-SetMatrixZeros.py](./73-SetMatrixZeros.py) |
+| [75. Sort Colors](https://leetcode.com/problems/sort-colors/) | Medium | [75-SortColors.py](./75-SortColors.py) |
+| [84. Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Hard | [84-LargestRectangleinHistogram.py](./84-LargestRectangleinHistogram.py) |
+| [93. Restore IP Addresses](https://leetcode.com/problems/restore-ip-addresses/) | Medium | [93-RestoreIPAddress.py](./93-RestoreIPAddress.py) |
+| [111. Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) | Easy | [111-MinDepthofBT.py](./111-MinDepthofBT.py) |
+| [120. Triangle](https://leetcode.com/problems/triangle/) | Medium | [120-TriangleMinPathSum.py](./120-TriangleMinPathSum.py) |
+| [130. Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | [130-SurroundedRegions.py](./130-SurroundedRegions.py) |
+| [133. Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | [133-CloneGraph.py](./133-CloneGraph.py) |
+| [153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | Medium | [153-FindMinInRotatedSortedArray.py](./153-FindMinInRotatedSortedArray.py) |
+| [159. Longest Substring with At Most Two Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-two-distinct-characters/) | Medium (Premium) | [159-LongestSubstringWithAtmost2DistinctChars.py](./159-LongestSubstringWithAtmost2DistinctChars.py) |
+| [221. Maximal Square](https://leetcode.com/problems/maximal-square/) | Medium | [221-MaximalSquare.py](./221-MaximalSquare.py) |
+| [287. Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | Medium | [287-FindDuplicateNumber.py](./287-FindDuplicateNumber.py) |
+| [315. Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) | Hard | [315-CountOfSmallNumbersAfterSelf.py](./315-CountOfSmallNumbersAfterSelf.py), [315-CountOfSmallerNumbersAfterSelf.py](./315-CountOfSmallerNumbersAfterSelf.py) |
+| [319. Bulb Switcher](https://leetcode.com/problems/bulb-switcher/) | Medium | [319-BulbSwitcher.py](./319-BulbSwitcher.py) |
+| [388. Longest Absolute File Path](https://leetcode.com/problems/longest-absolute-file-path/) | Medium | [388-LongestAbsoluteFilePath.py](./388-LongestAbsoluteFilePath.py) |
+| [451. Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/) | Medium | [451-SortCharsByFreq.py](./451-SortCharsByFreq.py) |
+| [557. Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/) | Easy | [557-ReverseWordsInString.py](./557-ReverseWordsInString.py) |
+| [658. Find K Closest Elements](https://leetcode.com/problems/find-k-closest-elements/) | Medium | [658-FindKClosestsElements.py](./658-FindKClosestsElements.py) |
+| [1019. Next Greater Node In Linked List](https://leetcode.com/problems/next-greater-node-in-linked-list/) | Medium | [1019-NGELinkedList.py](./1019-NGELinkedList.py) |
+| [1921. Eliminate Maximum Number of Monsters](https://leetcode.com/problems/eliminate-maximum-number-of-monsters/) | Medium | [1921-EliminateMaxNumofMonsters.py](./1921-EliminateMaxNumofMonsters.py) |
+| [1993. Operations on Tree](https://leetcode.com/problems/operations-on-tree/) | Medium | [1993-TreeOperations.py](./1993-TreeOperations.py) |
+| [2034. Stock Price Fluctuation](https://leetcode.com/problems/stock-price-fluctuation/) | Medium | [2034-StockPriceFluctuations.py](./2034-StockPriceFluctuations.py) |
+| [2043. Simple Bank System](https://leetcode.com/problems/simple-bank-system/) | Medium | [2043-SimpleBankSystem.py](./2043-SimpleBankSystem.py) |
+| [2101. Detonate the Maximum Bombs](https://leetcode.com/problems/detonate-the-maximum-bombs/) | Medium | [2101-DetonateMaxBombs.py](./2101-DetonateMaxBombs.py) |
+| [2104. Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) | Medium | [2104-SumOfSubarrayRanges.py](./2104-SumOfSubarrayRanges.py) |
+| [2121. Intervals Between Identical Elements](https://leetcode.com/problems/intervals-between-identical-elements/) | Medium | [2121-IntervalBetweenIdenticalElements.py](./2121-IntervalBetweenIdenticalElements.py) |
+| [2910. Minimum Number of Groups to Create a Valid Assignment](https://leetcode.com/problems/minimum-number-of-groups-to-create-a-valid-assignment/) | Medium | [2910-MaxNumsGrpCreateValidAssignment.py](./2910-MaxNumsGrpCreateValidAssignment.py) |
+| [2915. Length of the Longest Subsequence That Sums to Target](https://leetcode.com/problems/length-of-the-longest-subsequence-that-sums-to-target/) | Medium | [2915-LenLongestSubsequenceSum2Target.py](./2915-LenLongestSubsequenceSum2Target.py) |
+| [2929. Distribute Candies Among Children II](https://leetcode.com/problems/distribute-candies-among-children-ii/) | Medium | [2929-DistributeCandies-2.py](./2929-DistributeCandies-2.py) |
+
+## Custom / Non-LeetCode Implementations
+
+| Implementation | Description |
+| --- | --- |
+| [1 Knapsack.py](./1%20Knapsack.py) | 0/1 knapsack problem |
+| [AnagramTest.py](./AnagramTest.py) | Custom anagram examples |
+| [BTFromInorderAndPostorder.py](./BTFromInorderAndPostorder.py) | Build a binary tree from inorder and postorder traversals |
+| [BTFromPreorderAndInorder.py](./BTFromPreorderAndInorder.py) | Build a binary tree from preorder and inorder traversals |
+| [BTFromPreorderAndPostorder.py](./BTFromPreorderAndPostorder.py) | Build a binary tree from preorder and postorder traversals |
+| [NGE.py](./NGE.py) | Next greater element |
+| [ReverseInteger.py](./ReverseInteger.py) | Reverse an integer |
+| [SameTree.py](./SameTree.py) | Compare whether two binary trees are the same |
+| [SubtreeOfAnotherTree.py](./SubtreeOfAnotherTree.py) | Check whether one binary tree is a subtree of another |
+| [TopKFrequentElements.py](./TopKFrequentElements.py) | Find the top K frequent elements |
+| [TwitterDesign.py](./TwitterDesign.py) | Twitter/news feed design problem |
+| [UniqLen3PalindromicSubsequences.py](./UniqLen3PalindromicSubsequences.py) | Count unique length-three palindromic subsequences |

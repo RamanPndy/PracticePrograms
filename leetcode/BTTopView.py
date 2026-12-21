@@ -1,8 +1,6 @@
 from collections import deque
 
-
 class newNode:
-
     # Construct to create a newNode
     def __init__(self, key):
         self.val = key
@@ -16,6 +14,21 @@ def BTTopView(root):
 
     :param root: Root node of the binary tree
     :return: None (prints the top view)
+    Problem: Given a binary tree, print the nodes that are visible when the tree is viewed from the top.
+    Approach:
+    - Use a level order traversal (BFS) to traverse the tree.
+    - Keep track of the horizontal distance (hd) of each node from the root.
+    - Use a dictionary to store the first node encountered at each horizontal distance.
+    - For each node, if its horizontal distance is not already in the dictionary, add it.
+    - After the traversal, the dictionary will contain the top view of the binary tree.
+    - Print the values from the dictionary sorted by their horizontal distances.
+
+    Why horizontal distance?
+    The horizontal distance (hd) is used to determine the position of each node relative to the root. 
+    Nodes with the same horizontal distance will be aligned vertically when viewed from the top. 
+    By keeping track of the horizontal distance, we can identify the nodes that are visible from the top view.
+    
+    Complexity Analysis:
     Time Complexity: O(n) where n is the number of nodes in the binary tree.
     Space Complexity: O(n) for the queue and dictionary used to store nodes and their horizontal distances.
     Steps:
@@ -32,12 +45,9 @@ def BTTopView(root):
     m = dict()
     q = deque()
     q.append(root)
-
     while(q):
         node = q.popleft()
-
         hd = node.hd
-
         if hd not in m:
             m[hd] = node.val
 

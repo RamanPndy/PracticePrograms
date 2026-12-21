@@ -29,7 +29,8 @@ class Solution(object):
         Input: s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]
         Output: false
         Explanation: Return false because "catsandog" cannot be segmented into a sequence of dictionary words.
-        Time : O(n * m * k) where n is the length of the string, m is the number of words in the dictionary, and k is the average length of the words.
+        Time : O(n * m * k) where n is the length of the string, m is the number of words in the dictionary, 
+            and k is the average length of the words.
         Space: O(n) for the queue and seen set.
         Steps:
         1. create a queue and append string in it.

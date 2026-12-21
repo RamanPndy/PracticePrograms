@@ -15,6 +15,16 @@ class Solution(object):
         - If they do not overlap, simply append the current interval to the result array.
         - Return the result array containing the merged intervals.
 
+        Why Sorting?
+        Sorting the intervals based on their start times allows us to easily identify overlapping intervals.
+        By processing the intervals in order, we can efficiently merge them without needing to check every 
+        pair of intervals, which would be less efficient.
+
+        Why this Approach?
+        This approach is efficient because it reduces the problem to a single pass through the sorted intervals.
+        By maintaining a result array and only checking the last interval for overlaps, we minimize the number 
+        of comparisons needed, leading to a time complexity of O(n log n) due to the sorting step.
+
         Time complexity: O(n log n), where n is the number of intervals, due to the sorting step.
         Space complexity: O(n), as we are using a result array to store the merged intervals.
         Steps:
@@ -31,6 +41,7 @@ class Solution(object):
         res = [intervals[0]]
         for start, end in intervals[1:]:
             lastEnd = res[-1][1]
+            # If the last interval's end is greater than or equal to the current interval's start, they overlap
             if lastEnd >= start:
                 res[-1][1] = max(lastEnd, end)
             else:
